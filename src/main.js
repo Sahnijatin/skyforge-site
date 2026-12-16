@@ -410,3 +410,81 @@ const revealIO = new IntersectionObserver((entries) => {
   entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); revealIO.unobserve(e.target); } });
 }, { rootMargin: "0px 0px -8% 0px" });
 $$("[data-reveal]").forEach((el) => revealIO.observe(el));
+
+/* ---------- forge sky: WebGL shader in the hero ---------- */
+(() => {
+  const cv = $("[data-sky]");
+  if (!cv) return;
+  const gl = cv.getContext("webgl", { antialias: false, premultipliedAlpha: false, alpha: true });
+  if (!gl) { cv.remove(); return; }
+  const vs = `attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
+  const fs = `precision highp float;
+uniform vec2 r;uniform float t;uniform vec2 m;
+vec3 hash3(vec2 p){vec3 q=vec3(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3)),dot(p,vec2(419.2,371.9)));return fract(sin(q)*43758.5453);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);
+float a=hash3(i).x,b=hash3(i+vec2(1,0)).x,c=hash3(i+vec2(0,1)).x,d=hash3(i+vec2(1,1)).x;
+return mix(mix(a,b,u.x),mix(c,d,u.x),u.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*noise(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
+void main(){
+  vec2 uv=gl_FragCoord.xy/r;vec2 p=uv;p.x*=r.x/r.y;
+  float tt=t*.06;
+  vec2 q=vec2(fbm(p*1.4+tt),fbm(p*1.4-tt+3.1));
+  vec2 mm=m;mm.x*=r.x/r.y;
+  float md=exp(-3.5*distance(p,mm));
+  float n=fbm(p*1.8+q*1.6+vec2(tt*1.3,-tt)+md*.6);
+  vec3 violet=vec3(.294,.169,1.);
+  vec3 deep=vec3(.18,.07,.78);
+  vec3 orange=vec3(1.,.353,.122);
+  vec3 pink=vec3(1.,.54,.84);
+  vec3 col=mix(deep,violet,smoothstep(.2,.6,n));
+  col=mix(col,pink,smoothstep(.55,.85,q.x*n*1.9)*.85);
+  col=mix(col,orange,smoothstep(.62,.95,q.y*n*2.1+md*.35)*.9);
+  float bands=smoothstep(.48,.5,fract(n*7.+tt))*smoothstep(.52,.5,fract(n*7.+tt));
+  col+=bands*.05;
+  float g=hash3(gl_FragCoord.xy+t).x;col+=(g-.5)*.045;
+  col*=mix(.78,1.,smoothstep(0.,.35,uv.y));
+  gl_FragColor=vec4(col,1.);
+}`;
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+  const pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs));
+  gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { cv.remove(); return; }
+  gl.useProgram(pr);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr, "p");
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const uR = gl.getUniformLocation(pr, "r"), uT = gl.getUniformLocation(pr, "t"), uM = gl.getUniformLocation(pr, "m");
+  const scale = Math.min(devicePixelRatio || 1, 1.25) * 0.6;
+  const size = () => {
+    const w = cv.clientWidth, h = cv.clientHeight;
+    cv.width = Math.max(1, Math.round(w * scale)); cv.height = Math.max(1, Math.round(h * scale));
+    gl.viewport(0, 0, cv.width, cv.height);
+  };
+  size(); addEventListener("resize", size, { passive: true });
+  const target = { x: 0.75, y: 0.7 }, cur = { x: 0.75, y: 0.7 };
+  const hero = cv.closest("section") || document.body;
+  hero.addEventListener("pointermove", (e) => {
+    const b = cv.getBoundingClientRect();
+    target.x = (e.clientX - b.left) / b.width; target.y = 1 - (e.clientY - b.top) / b.height;
+  }, { passive: true });
+  let visible = true, start = performance.now(), raf = 0;
+  const frame = (now) => {
+    cur.x += (target.x - cur.x) * 0.04; cur.y += (target.y - cur.y) * 0.04;
+    gl.uniform2f(uR, cv.width, cv.height);
+    gl.uniform1f(uT, reduce ? 12 : (now - start) / 1000 + 12);
+    gl.uniform2f(uM, cur.x, cur.y);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (visible && !reduce) raf = requestAnimationFrame(frame);
+  };
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    cancelAnimationFrame(raf);
+    if (visible) raf = requestAnimationFrame(frame);
+  }).observe(cv);
+  raf = requestAnimationFrame(frame);
+})();
