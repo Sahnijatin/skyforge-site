@@ -3,484 +3,544 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>SkyForge for the enterprise: governed AI development for ServiceNow</title>
+  <title>SkyForge: the governed AI engineer for ServiceNow</title>
   <meta name="description" content="SkyForge builds real ServiceNow changes from plain English, in its own update set, tested, and held for your approval before anything risky. Runs on your machine. Works inside Claude." />
-  <meta name="theme-color" content="#E7E8E3" />
+  <meta name="theme-color" content="#07080b" />
   <link rel="icon" href="/icon.svg" type="image/svg+xml" />
-  <link rel="preload" href="/fonts/barlow-semi-condensed-600-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/fonts/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <meta property="og:title" content="SkyForge: nothing lands on ServiceNow without clearance" />
-  <meta property="og:description" content="Governed AI development for ServiceNow. Update sets, tests, approvals, backups and an audit log on every change." />
+  <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <meta property="og:title" content="SkyForge: the governed AI engineer for ServiceNow" />
+  <meta property="og:description" content="Plain English in. Tested, approved ServiceNow changes out. Update sets, approvals, backups and an audit log on every change." />
+  <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-
-  <div class="stopbar" role="status" aria-live="polite" hidden data-stopbar>
-    <span class="sign sign--mand"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 10h10" stroke="currentColor" stroke-width="2.6"/></svg>Ground stop</span>
-    <span class="stopbar__text">All ServiceNow writes are paused, for every agent and MCP client. Reads keep working.</span>
-    <button class="stopbar__btn" type="button" data-ground-toggle>Resume writes</button>
+  <div class="halt" aria-hidden="true"></div>
+  <div class="toast" role="status" aria-live="polite" data-toast hidden>
+    <span class="toast__dot"></span>
+    <span><b>All ServiceNow writes paused.</b> Every agent and MCP client is blocked. Reads keep working.</span>
+    <button type="button" data-kill-toggle>Resume</button>
   </div>
 
   <header class="nav" data-nav>
-    <nav class="nav__array" aria-label="Main">
-      <a class="sign sign--loc nav__brand" href="#top" aria-label="SkyForge home">
-        <img src="/icon.svg" alt="" width="22" height="22" />SkyForge
-      </a>
-      <div class="nav__links">
-        <a class="sign sign--dir" href="#flight-plan">How it works</a>
-        <a class="sign sign--dir" href="#control">Governance</a>
-        <a class="sign sign--dir" href="#security">Security</a>
-        <a class="sign sign--dir" href="#claude">Claude &amp; MCP</a>
-        <a class="sign sign--dir" href="#portal">Portals</a>
-        <a class="sign sign--dir" href="https://skyforgeai.gitbook.io/docs" target="_blank" rel="noopener">Docs<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 3 9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
-      </div>
-      <a class="sign sign--dir sign--arrow nav__cta" href="#install">Install<svg viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6h12M9 1.5 13.5 6 9 10.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></a>
-    </nav>
+    <div class="nav__inner">
+      <a class="brand" href="#top" aria-label="SkyForge home"><img src="/icon.svg" alt="" width="24" height="24" /><span>SkyForge</span></a>
+      <nav class="nav__links" aria-label="Main">
+        <a href="#how">How it works</a>
+        <a href="#platform">Platform</a>
+        <a href="#governance">Governance</a>
+        <a href="#security">Security</a>
+        <a href="https://skyforgeai.gitbook.io/docs" target="_blank" rel="noopener">Docs</a>
+      </nav>
+      <a class="btn btn--sm btn--light nav__cta" href="#get">Get SkyForge</a>
+    </div>
   </header>
 
   <main id="main">
-    <!-- HERO -->
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero__copy wrap">
-        <h1 id="hero-title" class="hero__title">AI that builds on ServiceNow.<br /><span>Nothing lands without clearance.</span></h1>
-        <div class="hero__side">
-          <p class="hero__lede">Describe a change in plain English. SkyForge builds it on your instance in its own update set, tests it, fixes what fails, and holds anything risky until you approve it. It runs on your machine and works inside Claude.</p>
-          <div class="hero__actions">
-            <div class="install" data-copy-wrap>
-              <span class="install__tag">npm</span>
-              <code class="install__cmd">npm i -g @skyforgeai/skyforge</code>
-              <button class="install__copy" type="button" data-copy="npm i -g @skyforgeai/skyforge"><span data-state>Copy</span></button>
-            </div>
-            <a class="sign sign--dir sign--arrow sign--lg" href="#install" data-download>Download the desktop app<svg viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6h12M9 1.5 13.5 6 9 10.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></a>
-          </div>
-        </div>
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="top">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="aurora a1"></div><div class="aurora a2"></div><div class="aurora a3"></div>
+        <div class="grid"></div>
+        <canvas class="stars" data-stars></canvas>
       </div>
 
-      <div class="board-wrap wrap">
-        <div class="board" data-board aria-label="Live demonstration: changes moving through SkyForge, from request to clearance">
-          <div class="board__head">
-            <span class="board__title">Change board <em>· demo instance</em></span>
-            <div class="board__try" role="group" aria-label="File a sample change">
-              <span>File a change:</span>
-              <button type="button" data-file="0" aria-pressed="false">Business rule</button>
-              <button type="button" data-file="1" aria-pressed="false">Flow</button>
-              <button type="button" data-file="3" aria-pressed="false">Decision table</button>
-              <button type="button" data-file="2" aria-pressed="false">Risky bulk update</button>
+      <div class="hero__copy">
+        <a class="announce" href="#claude" data-in style="--d:0ms">
+          <span class="announce__tag">MCP</span>
+          Works inside Claude, ChatGPT, Cursor and VS Code
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" /></svg>
+        </a>
+        <h1 class="hero__title" data-in style="--d:80ms">The AI engineer for ServiceNow.<br /><span>Governed from the first line.</span></h1>
+        <p class="hero__lede" data-in style="--d:180ms">Describe a change in plain English. SkyForge builds it on your instance in its own update set, tests it, fixes what fails, and waits for your approval before anything risky. It runs on your machine, with your model.</p>
+        <div class="hero__actions" data-in style="--d:260ms">
+          <a class="btn btn--light btn--lg" href="#get" data-download>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0-4-4m4 4 4-4M4 16h12" /></svg>
+            <span data-download-label>Download the desktop app</span>
+          </a>
+          <div class="cmd" data-copy-wrap>
+            <span class="cmd__prompt">$</span>
+            <code>npm i -g @skyforgeai/skyforge</code>
+            <button type="button" class="cmd__copy" data-copy="npm i -g @skyforgeai/skyforge" aria-label="Copy install command">
+              <svg class="i-copy" viewBox="0 0 20 20" aria-hidden="true"><rect x="6.5" y="6.5" width="10" height="10" rx="2"/><path d="M13.5 6.5V5a1.5 1.5 0 0 0-1.5-1.5H5A1.5 1.5 0 0 0 3.5 5v7A1.5 1.5 0 0 0 5 13.5h1.5"/></svg>
+              <svg class="i-check" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>
+            </button>
+          </div>
+        </div>
+        <p class="hero__meta" data-in style="--d:320ms">macOS, Windows and Linux · Anthropic, OpenAI, Google, Copilot or your own gateway</p>
+      </div>
+
+      <!-- product window -->
+      <div class="stage" data-stage>
+        <div class="window" data-window>
+          <div class="window__border" aria-hidden="true"></div>
+          <div class="win">
+            <div class="win__bar">
+              <span class="dots"><i></i><i></i><i></i></span>
+              <span class="win__title">SkyForge Hub</span>
+              <span class="win__inst"><i class="led"></i>dev · acme.service-now.com</span>
             </div>
-            <span class="board__clock" data-clock aria-hidden="true">08:12:00</span>
-          </div>
-          <div class="bays">
-            <div class="bay" data-bay="filed"><span class="bay__label">Filed</span><div class="bay__rack" data-rack></div></div>
-            <div class="bay" data-bay="preflight"><span class="bay__label">Preflight</span><div class="bay__rack" data-rack></div></div>
-            <div class="bay" data-bay="build"><span class="bay__label">Build &amp; test</span><div class="bay__rack" data-rack></div></div>
-            <div class="bay bay--hold" data-bay="hold"><span class="bay__label bay__label--hold">Hold short</span><div class="bay__rack" data-rack>
-              <article class="strip strip--pink" data-held>
-                <div class="strip__id">CHG&#8209;DEL&#8209;14</div>
-                <div class="strip__body">
-                  <b>Delete 14 test incidents</b>
-                  <span>Bulk delete · production · backed up to XML first</span>
+            <div class="win__body">
+              <aside class="win__side" aria-hidden="true">
+                <span class="on">Sessions</span><span>Projects</span><span>Activity</span><span>Skills</span><span>Agents</span><span>Governance</span><span>Approvals</span><span>Analytics</span>
+              </aside>
+              <div class="win__chat" aria-label="Demonstration: SkyForge building a business rule">
+                <div class="msg msg--me" data-run="ask"><span data-typed></span><i class="caret"></i></div>
+                <ol class="steps" data-run="steps"></ol>
+                <div class="codecard" data-run="code" hidden>
+                  <div class="codecard__head"><span>sys_script · before insert · incident</span><span class="ok">ES5 · reviewed</span></div>
+                  <pre><code data-code></code></pre>
                 </div>
-                <div class="strip__act">
-                  <span class="strip__timer" data-timer>9:59</span>
-                  <button type="button" class="strip__approve" data-approve>Approve</button>
+                <div class="msg msg--ai" data-run="done" hidden>
+                  Done. <b>VIP caller priority</b> is live in update set <code>Feature: VIP Incident Priority</code>. The first test came out as priority 5, so I set impact and urgency together and retested: <b>P2 High</b>.
                 </div>
-              </article>
-            </div></div>
-            <div class="bay" data-bay="cleared"><span class="bay__label">Cleared</span><div class="bay__rack" data-rack>
-              <article class="strip strip--buff strip--done">
-                <div class="strip__id">CHG&#8209;VPN</div>
-                <div class="strip__body"><b>VPN access catalog item</b><span>3 variables · manager approval flow</span></div>
-                <div class="strip__mark" aria-label="cleared"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l6 6L21 5" /></svg></div>
-              </article>
-            </div></div>
+                <div class="composer"><span>Ask SkyForge to build something…</span><kbd>⏎</kbd></div>
+              </div>
+              <aside class="win__panel">
+                <div class="panel__h">Update set</div>
+                <div class="us"><b>Feature: VIP Incident Priority</b><span data-us-state class="pill pill--muted">Waiting</span></div>
+                <ul class="artifacts" data-artifacts>
+                  <li data-a="0"><span class="ico ico--br"></span>Business rule<em>VIP caller priority</em></li>
+                  <li data-a="1"><span class="ico ico--test"></span>Test record<em>INC0010010</em></li>
+                  <li data-a="2"><span class="ico ico--rev"></span>Self-review<em>5 of 5 lenses</em></li>
+                </ul>
+                <div class="panel__h">Governance</div>
+                <ul class="gov">
+                  <li><span>Deletes</span><em class="pill pill--amber">Ask + backup</em></li>
+                  <li><span>Prod scripts</span><em class="pill pill--red">Deny</em></li>
+                  <li><span>Reads</span><em class="pill pill--green">Allow</em></li>
+                </ul>
+              </aside>
+            </div>
           </div>
-          <ol class="board__log" data-log aria-live="off"></ol>
         </div>
       </div>
     </section>
 
-    <!-- PROOF: departures board -->
-    <section class="proof" aria-labelledby="proof-title">
-      <div class="wrap">
-        <div class="flapboard" data-flapboard>
-          <div class="flapboard__head">
-            <h2 id="proof-title">Measured, not promised</h2>
-            <p>Figures from the SkyForge Hub and the npm registry.</p>
-          </div>
-          <table class="flaps">
-            <thead><tr><th scope="col">Measure</th><th scope="col">Figure</th><th scope="col">Note</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Hours of ServiceNow work saved</th><td><span class="flap" data-flap="1,570">1,570</span></td><td>One developer, compared with doing the same work by hand</td></tr>
-              <tr><th scope="row">Changes shipped</th><td><span class="flap" data-flap="119">119</span></td><td>Over the same period</td></tr>
-              <tr><th scope="row">Tool calls on real instances</th><td><span class="flap" data-flap="21,048">21,048</span></td><td>Every one passed through governance</td></tr>
-              <tr><th scope="row">npm installs a week</th><td><span class="flap" data-flap="1,400+">1,400+</span></td><td>@skyforgeai/skyforge</td></tr>
-            </tbody>
-          </table>
-          <p class="flapboard__foot">The Hub estimates time saved for each session by classifying the work that was actually done, then compares it with the manual equivalent.</p>
+    <!-- ===== WORKS WITH ===== -->
+    <section class="with" aria-label="Works with">
+      <p>Works with the clients and models your team already uses</p>
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span>Claude Code</span><span>Claude Desktop</span><span>claude.ai</span><span>ChatGPT</span><span>Cursor</span><span>VS Code</span><span>Anthropic</span><span>OpenAI</span><span>Google Gemini</span><span>GitHub Copilot</span><span>OpenRouter</span><span>Company gateway</span>
+          <span>Claude Code</span><span>Claude Desktop</span><span>claude.ai</span><span>ChatGPT</span><span>Cursor</span><span>VS Code</span><span>Anthropic</span><span>OpenAI</span><span>Google Gemini</span><span>GitHub Copilot</span><span>OpenRouter</span><span>Company gateway</span>
         </div>
       </div>
     </section>
 
-    <!-- FLIGHT PLAN -->
-    <section class="plan" id="flight-plan" aria-labelledby="plan-title">
+    <!-- ===== STATS ===== -->
+    <section class="stats" aria-labelledby="stats-h">
+      <h2 id="stats-h" class="visually-hidden">SkyForge by the numbers</h2>
+      <div class="wrap stats__row">
+        <div class="stat" data-reveal><b data-count="1570">1,570</b><span>hours of ServiceNow work saved by one developer, measured by the Hub</span></div>
+        <div class="stat" data-reveal style="--d:60ms"><b data-count="119">119</b><span>changes shipped in that time</span></div>
+        <div class="stat" data-reveal style="--d:110ms"><b data-count="21048">21,048</b><span>tool calls on real instances, every one governed</span></div>
+        <div class="stat" data-reveal style="--d:150ms"><b data-count="1400" data-suffix="+">1,400+</b><span>npm installs every week</span></div>
+      </div>
+    </section>
+
+    <!-- ===== HOW IT WORKS (sticky story) ===== -->
+    <section class="how" id="how" aria-labelledby="how-h">
       <div class="wrap">
-        <header class="sec-head">
-          <h2 id="plan-title">Every change follows the same flight plan.</h2>
-          <p>SkyForge works the way your most careful senior developer does, on every request, without being reminded. Here is one strip, start to finish.</p>
+        <header class="head" data-reveal>
+          <h2 id="how-h">Works like your most careful senior developer.</h2>
+          <p>Every request runs the same disciplined loop, without anyone having to remind it.</p>
         </header>
-
-        <div class="anatomy" data-anatomy>
-          <div class="bigstrip">
-            <div class="bigstrip__cell bigstrip__cell--id">
-              <small>Request</small>
-              <p>“When a VIP calls in, set the incident priority to High. New business rule, its own update set, and test it.”</p>
-            </div>
-            <div class="bigstrip__cell"><small>Preflight</small><b>Scope x_vip · incident schema read</b></div>
-            <div class="bigstrip__cell"><small>Update set</small><b>Feature: VIP Incident Priority</b></div>
-            <div class="bigstrip__cell"><small>Build</small><b>ES5 · 5&#8209;lens review</b></div>
-            <div class="bigstrip__cell"><small>Test</small><b>INC0010010 · P2 High</b></div>
-            <div class="bigstrip__cell bigstrip__cell--clear"><small>Clearance</small><b>Logged</b></div>
-          </div>
-          <ol class="callouts">
-            <li><h3>Plain English in</h3><p>No tickets or specs to write first. Describe the change the way you would to a colleague, in the SkyForge app or in Claude.</p></li>
-            <li><h3>It reads before it writes</h3><p>Loads the right skills, confirms the application scope, and checks your real tables, fields and choice values. It never guesses a sys_id.</p></li>
-            <li><h3>Update set from line one</h3><p>Every change is packaged before anything is built, so it moves through your environments the way your release process expects.</p></li>
-            <li><h3>Senior-developer discipline</h3><p>Server code is ES5 for Rhino. Before anything ships it reviews itself line by line, for logic and regression, standards, performance and blast radius.</p></li>
-            <li><h3>Tested on the instance</h3><p>Creates real test records, reads the result, finds the cause of any failure, fixes it and runs the test again. You get a working change, not a draft.</p></li>
-            <li><h3>Cleared and recorded</h3><p>Anything risky waits for your approval. Every decision lands in the audit log.</p></li>
+        <div class="story">
+          <ol class="story__steps">
+            <li class="chapter" data-chapter="0">
+              <span class="chapter__n">Ask</span>
+              <h3>Plain English in.</h3>
+              <p>No tickets or specs first. Describe the change the way you would to a colleague, in the SkyForge app or straight from Claude.</p>
+            </li>
+            <li class="chapter" data-chapter="1">
+              <span class="chapter__n">Preflight</span>
+              <h3>It reads before it writes.</h3>
+              <p>Loads the right skills, confirms the application scope, and checks your real tables, fields and choice values. It never guesses a sys_id.</p>
+            </li>
+            <li class="chapter" data-chapter="2">
+              <span class="chapter__n">Build</span>
+              <h3>Update set from line one.</h3>
+              <p>Every change is packaged before anything is built. Server code is ES5 for Rhino, and it reviews its own work through five lenses before you see it.</p>
+            </li>
+            <li class="chapter" data-chapter="3">
+              <span class="chapter__n">Test</span>
+              <h3>Tested on the instance.</h3>
+              <p>Creates real test records, reads the result, finds the cause of any failure, fixes it and runs the test again. You get a working change, not a draft.</p>
+            </li>
+            <li class="chapter" data-chapter="4">
+              <span class="chapter__n">Ship</span>
+              <h3>Ready to promote.</h3>
+              <p>One clean update set, a test that passed, and every decision in the audit log. Anything risky waited for your approval on the way.</p>
+            </li>
           </ol>
-        </div>
-
-        <div class="evidence">
-          <figure class="code">
-            <figcaption><span>sys_script · Before insert · incident</span><span class="code__set">Feature: VIP Incident Priority</span></figcaption>
-<pre><code><span class="c">// Built by SkyForge · passed 5-lens self-review</span>
-(<span class="k">function</span> <span class="f">executeRule</span>(current, previous) {
-  <span class="k">var</span> caller = current.caller_id.<span class="f">getRefRecord</span>();
-  <span class="k">if</span> (caller.<span class="f">isValidRecord</span>() &amp;&amp; caller.vip == <span class="k">true</span>) {
-    current.impact = <span class="n">2</span>;
-    current.urgency = <span class="n">1</span>;
+          <div class="story__viz" aria-hidden="true">
+            <div class="viz" data-viz>
+              <div class="scene" data-scene="0">
+                <div class="prompt">
+                  <p>When a VIP calls in, set the incident priority to High. Build it as a new business rule in its own update set, don’t touch existing rules, and test it.</p>
+                  <div class="prompt__foot"><span class="chip">Any model</span><span class="send"><svg viewBox="0 0 16 16"><path d="M8 13V3m0 0L3.5 7.5M8 3l4.5 4.5"/></svg></span></div>
+                </div>
+              </div>
+              <div class="scene" data-scene="1">
+                <ul class="checks">
+                  <li><i></i><span>skill</span>servicenow-dev</li>
+                  <li><i></i><span>skill</span>business-rule-patterns</li>
+                  <li><i></i><span>scope</span>Global · confirmed</li>
+                  <li><i></i><span>schema</span>incident.caller_id → sys_user.vip</li>
+                  <li><i></i><span>choices</span>impact, urgency, priority matrix</li>
+                </ul>
+              </div>
+              <div class="scene" data-scene="2">
+                <div class="editor">
+<pre><code><span class="tc">// Before insert · incident</span>
+(<span class="tk">function</span> <span class="tf">executeRule</span>(current, previous) {
+  <span class="tk">var</span> caller = current.caller_id.<span class="tf">getRefRecord</span>();
+  <span class="tk">if</span> (caller.<span class="tf">isValidRecord</span>() &amp;&amp; caller.vip == <span class="tk">true</span>) {
+    current.impact = <span class="tn">2</span>;
+    current.urgency = <span class="tn">1</span>;
   }
 })(current, previous);</code></pre>
-          </figure>
-          <ol class="testlog" aria-label="Test log">
-            <li><span class="t">tool</span>sn_record_manage · create test incident, VIP caller<span class="ok">done</span></li>
-            <li class="bad"><span class="t">test</span>priority came out 5 · Planning<span class="no">failed</span></li>
-            <li><span class="t">cause</span>the priority lookup matrix reset impact and urgency<span class="ok">found</span></li>
-            <li><span class="t">fix</span>set impact 2 and urgency 1 together so the matrix resolves to High<span class="ok">done</span></li>
-            <li><span class="t">retest</span>INC0010010 · priority 2 · High<span class="ok">passed</span></li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-    <!-- PORTAL SHOWCASE -->
-    <section class="portal" id="portal" aria-labelledby="portal-title">
-      <div class="wrap">
-        <header class="sec-head sec-head--light">
-          <h2 id="portal-title">It builds the whole portal.</h2>
-          <p>Attach two design images or describe what you want. SkyForge plans the theme, pages, widgets, layout and navigation, waits for your approval of the plan, then builds the Service Portal and checks that every page renders.</p>
-        </header>
-        <div class="showcase" data-showcase>
-          <ol class="buildlog" data-buildlog aria-label="Build steps">
-            <li data-step="0"><span>sp_theme</span>brand, accent, radius, header</li>
-            <li data-step="1"><span>sp_page</span>help_home, help_request</li>
-            <li data-step="2"><span>sp_widget</span>search with type-ahead</li>
-            <li data-step="3"><span>sp_widget</span>quick actions</li>
-            <li data-step="4"><span>sp_widget</span>my open requests</li>
-            <li data-step="5"><span>sp_widget</span>announcements</li>
-            <li data-step="6"><span>validate</span>every page renders</li>
-          </ol>
-          <div class="browser">
-            <div class="browser__bar"><i></i><i></i><i></i><span class="browser__url">halden.service-now.com/help</span><button type="button" class="browser__replay" data-replay>Replay build</button></div>
-            <div class="sp" data-sp>
-              <div class="sp__head" data-piece="0">
-                <span class="sp__logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18 12 4l8 14z" /></svg>Halden Help</span>
-                <span class="sp__nav"><span>Services</span><span>Knowledge</span><span>My requests</span></span>
-                <span class="sp__me" aria-hidden="true">RK</span>
+                  <div class="lenses"><span>line by line</span><span>logic &amp; regression</span><span>standards</span><span>performance</span><span>blast radius</span></div>
+                </div>
               </div>
-              <div class="sp__hero" data-piece="1">
-                <p class="sp__greet">Good morning</p>
-                <p class="sp__ask">How can we help today?</p>
-                <div class="sp__search" data-piece="2"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg><span>Search answers, services and requests</span><kbd>/</kbd></div>
+              <div class="scene" data-scene="3">
+                <ul class="tlog">
+                  <li><span>create</span>test incident, VIP caller<em class="pill pill--muted">done</em></li>
+                  <li class="bad"><span>test</span>priority came out 5 · Planning<em class="pill pill--red">failed</em></li>
+                  <li><span>cause</span>priority matrix reset impact and urgency<em class="pill pill--muted">found</em></li>
+                  <li><span>fix</span>set impact and urgency together<em class="pill pill--muted">done</em></li>
+                  <li class="good"><span>retest</span>INC0010010 · priority 2 · High<em class="pill pill--green">passed</em></li>
+                </ul>
               </div>
-              <div class="sp__quick" data-piece="3">
-                <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="1.5"/><path d="M1 20h22"/></svg>Request a laptop</span>
-                <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="1.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Reset password</span>
-                <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/></svg>Report an outage</span>
-                <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Onboard a new hire</span>
-              </div>
-              <div class="sp__cols">
-                <div class="sp__card" data-piece="4">
-                  <h3>My open requests</h3>
+              <div class="scene" data-scene="4">
+                <div class="ship">
+                  <div class="ship__top"><b>Feature: VIP Incident Priority</b><span class="pill pill--green">Complete</span></div>
                   <ul>
-                    <li><span>RITM0010231 · MacBook Pro 14”</span><em class="ok">Approved</em></li>
-                    <li><span>RITM0010244 · VPN access</span><em class="wait">Awaiting manager</em></li>
-                    <li><span>INC0010198 · Printer, 4th floor</span><em class="prog">In progress</em></li>
+                    <li><span>sys_script</span>VIP caller priority</li>
+                    <li><span>test</span>INC0010010 passed</li>
+                    <li><span>review</span>5 of 5 lenses</li>
+                    <li><span>audit</span>12 decisions logged</li>
                   </ul>
-                </div>
-                <div class="sp__card" data-piece="5">
-                  <h3>Announcements</h3>
-                  <p><b>Planned maintenance.</b> Email is read-only Saturday 02:00 to 04:00.</p>
-                  <p><b>Hardware refresh.</b> Laptops older than four years can be swapped this quarter.</p>
+                  <div class="ship__bar"><i></i></div>
                 </div>
               </div>
             </div>
           </div>
         </div>
-        <p class="portal__note">Illustrative portal for a fictional company, built the way SkyForge builds them. It also builds complete Now Experience workspaces in one session.</p>
       </div>
     </section>
 
-    <!-- CONTROL / GOVERNANCE -->
-    <section class="control" id="control" aria-labelledby="control-title">
+    <!-- ===== PLATFORM BENTO ===== -->
+    <section class="platform" id="platform" aria-labelledby="plat-h">
       <div class="wrap">
-        <header class="sec-head">
-          <h2 id="control-title">Governance that is enforced, not suggested.</h2>
-          <p>Agents move fast. SkyForge makes sure they never move alone. Rules are checked before a request reaches your instance, for the SkyForge app and for every MCP client, and skip-permissions mode does not bypass them.</p>
+        <header class="head" data-reveal>
+          <h2 id="plat-h">393+ tools. 73 skills. The whole platform.</h2>
+          <p>From a single business rule to a complete portal or workspace, built the way ServiceNow expects.</p>
         </header>
 
-        <div class="tower">
-          <div class="rules">
-            <h3 class="panel-title">Rules</h3>
-            <table class="ruletab">
-              <thead><tr><th scope="col">Action</th><th scope="col">Applies to</th><th scope="col">Decision</th></tr></thead>
-              <tbody>
-                <tr><td>Every deletion <small>System rule</small></td><td>All instances</td><td><span class="dec dec--ask">Ask + back up</span></td></tr>
-                <tr><td>Bulk updates over 10 records <small>System rule</small></td><td>All instances</td><td><span class="dec dec--ask">Ask + back up</span></td></tr>
-                <tr><td>Any of the above <small>System rule</small></td><td>Production</td><td><span class="dec dec--ask">Verified approval only</span></td></tr>
-                <tr><td>Server scripts <small>Custom rule</small></td><td>Production</td><td><span class="dec dec--deny">Deny</span></td></tr>
-                <tr><td>Writes to sys_user, 5+ records <small>Custom rule</small></td><td>All instances</td><td><span class="dec dec--ask">Ask + back up</span></td></tr>
-                <tr><td>Admin actions, any model <small>Custom rule</small></td><td>All instances</td><td><span class="dec dec--ask">Ask</span></td></tr>
-                <tr><td>Reads <small>Custom rule</small></td><td>All instances</td><td><span class="dec dec--allow">Allow</span></td></tr>
-              </tbody>
-            </table>
-            <p class="rules__foot">Rules can target an action, table, tool, instance, agent or model. When several match, the strictest wins. Try a rule in monitor mode or the dry-run panel before it bites. System rules can be made stricter or turned off, but never loosened or deleted, and every change is recorded.</p>
-          </div>
-
-          <div class="approval">
-            <h3 class="panel-title">Approvals</h3>
-            <div class="appcard">
-              <div class="appcard__top"><span class="sign sign--mand sign--sm">Hold short</span><span class="appcard__timer" data-timer2>9:59</span></div>
-              <p class="appcard__what">Delete 14 incident records</p>
-              <dl class="appcard__facts">
-                <div><dt>Backup</dt><dd>XML export taken first</dd></div>
-                <div><dt>Bound to</dt><dd>This tool, these arguments, these 14 records</dd></div>
-                <div><dt>Use</dt><dd>Once, then it expires in 10 minutes</dd></div>
-              </dl>
+        <div class="bento">
+          <article class="card card--portal" data-spot data-reveal id="portal">
+            <div class="card__text">
+              <h3>It builds the whole portal.</h3>
+              <p>Attach two design images or describe one. SkyForge plans the theme, pages, widgets and navigation, waits for your OK, then builds the Service Portal and checks every page renders.</p>
             </div>
-            <p class="approval__note">An approval clicked in the SkyForge Hub is <b>verified</b>. One that passes through an MCP client’s model is marked <b>relayed</b>, because it can’t be verified, and production accepts only verified approvals.</p>
-          </div>
+            <div class="mini" data-portal>
+              <div class="mini__bar"><i></i><i></i><i></i><span>acme.service-now.com/help</span></div>
+              <div class="sp">
+                <div class="sp__head" data-p="0"><b><svg viewBox="0 0 20 20"><path d="M3 16 10 3l7 13z"/></svg>Acme Help</b><span>Services</span><span>Knowledge</span><span>My requests</span><i>RK</i></div>
+                <div class="sp__hero" data-p="1"><small>Good morning</small><strong>How can we help today?</strong><div class="sp__search" data-p="2"><svg viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5"/><path d="m13 13 4 4"/></svg>Search answers, services and requests</div></div>
+                <div class="sp__quick" data-p="3"><span>Request a laptop</span><span>Reset password</span><span>Report an outage</span><span>Onboard a new hire</span></div>
+                <div class="sp__cols">
+                  <div class="sp__card" data-p="4"><b>My open requests</b><p><span>RITM0010231 · MacBook Pro</span><em class="g">Approved</em></p><p><span>RITM0010244 · VPN access</span><em class="a">Awaiting manager</em></p><p><span>INC0010198 · Printer, 4th floor</span><em class="b">In progress</em></p></div>
+                  <div class="sp__card" data-p="5"><b>Announcements</b><p class="t">Email is read-only Saturday 02:00 to 04:00.</p><p class="t">Laptops older than four years can be swapped this quarter.</p></div>
+                </div>
+              </div>
+              <ol class="mini__log" data-portal-log aria-hidden="true">
+                <li>sp_theme</li><li>sp_page</li><li>sp_widget · search</li><li>sp_widget · quick actions</li><li>sp_widget · requests</li><li>sp_widget · news</li><li>validate · all pages render</li>
+              </ol>
+            </div>
+          </article>
 
-          <div class="groundstop">
-            <h3 class="panel-title">Kill switch</h3>
-            <button class="gs" type="button" role="switch" aria-checked="false" data-ground-toggle>
-              <span class="gs__track"><span class="gs__knob"></span></span>
-              <span class="gs__label"><b>Pause all ServiceNow writes</b><span data-gs-state>Writes flowing. Try it: this page will stop too.</span></span>
-            </button>
-            <p>One switch stops every write to every instance, for every agent and client. Reads keep working.</p>
-          </div>
+          <article class="card card--claude" data-spot data-reveal style="--d:60ms" id="claude">
+            <div class="card__text">
+              <h3>Already inside Claude.</h3>
+              <p>SkyForge is an MCP server. Claude sees three calls and reaches all 393+ tools on demand, under the same rules and approvals.</p>
+            </div>
+            <div class="beams" data-beams>
+              <svg viewBox="0 0 320 220" aria-hidden="true">
+                <defs>
+                  <linearGradient id="bg1" x1="0" x2="1"><stop offset="0" stop-color="#8b7cff" stop-opacity="0"/><stop offset=".5" stop-color="#b3a8ff"/><stop offset="1" stop-color="#5ee7ff" stop-opacity="0"/></linearGradient>
+                </defs>
+                <g class="beam-paths">
+                  <path d="M70 34 C 150 34, 150 110, 232 110"/>
+                  <path d="M70 84 C 150 84, 150 110, 232 110"/>
+                  <path d="M70 136 C 150 136, 150 110, 232 110"/>
+                  <path d="M70 186 C 150 186, 150 110, 232 110"/>
+                </g>
+                <g class="beam-flow">
+                  <path d="M70 34 C 150 34, 150 110, 232 110" style="--b:0s"/>
+                  <path d="M70 84 C 150 84, 150 110, 232 110" style="--b:.7s"/>
+                  <path d="M70 136 C 150 136, 150 110, 232 110" style="--b:1.3s"/>
+                  <path d="M70 186 C 150 186, 150 110, 232 110" style="--b:1.9s"/>
+                </g>
+              </svg>
+              <span class="node" style="top:15.5%">Claude</span>
+              <span class="node" style="top:38.2%">ChatGPT</span>
+              <span class="node" style="top:61.8%">Cursor</span>
+              <span class="node" style="top:84.5%">VS Code</span>
+              <span class="hub"><img src="/icon.svg" alt="" width="28" height="28" /><small>:3006</small></span>
+            </div>
+          </article>
 
-          <div class="audit">
-            <h3 class="panel-title">Audit log <span class="live" data-live>live</span></h3>
-            <ol class="auditlog" data-audit aria-label="Audit log sample"></ol>
-          </div>
+          <article class="card card--tools" data-spot data-reveal style="--d:40ms">
+            <div class="card__text">
+              <h3>73 skills ride along.</h3>
+              <p>Update-set workflow, ES5 rules, review lenses and every domain playbook, loaded only when needed.</p>
+            </div>
+            <div class="ticker" aria-hidden="true">
+              <div class="ticker__col"><span>servicenow-dev</span><span>flow-designer</span><span>service-portal</span><span>business-rule-patterns</span><span>ai-agents</span><span>blast-radius</span><span>reviewer</span><span>catalog</span><span>atf-testing</span><span>decision-builder</span><span>workspaces</span><span>cmdb</span><span>servicenow-dev</span><span>flow-designer</span><span>service-portal</span><span>business-rule-patterns</span><span>ai-agents</span><span>blast-radius</span><span>reviewer</span><span>catalog</span><span>atf-testing</span><span>decision-builder</span><span>workspaces</span><span>cmdb</span></div>
+            </div>
+          </article>
+
+          <article class="card card--radius" data-spot data-reveal style="--d:80ms">
+            <div class="card__text">
+              <h3>Blast radius first.</h3>
+              <p>See every script, flow and rule a change touches before it starts.</p>
+            </div>
+            <svg class="graph" viewBox="0 0 260 150" aria-hidden="true">
+              <g class="edges"><path d="M130 75 L50 30"/><path d="M130 75 L40 105"/><path d="M130 75 L210 28"/><path d="M130 75 L222 98"/><path d="M130 75 L128 135"/><path d="M210 28 L250 60"/></g>
+              <circle class="ring" cx="130" cy="75" r="14"/>
+              <circle class="core" cx="130" cy="75" r="9"/>
+              <g class="leaf"><circle cx="50" cy="30" r="5"/><circle cx="40" cy="105" r="5"/><circle cx="210" cy="28" r="5"/><circle cx="222" cy="98" r="5"/><circle cx="128" cy="135" r="5"/><circle cx="250" cy="60" r="4"/></g>
+            </svg>
+          </article>
+
+          <article class="card card--phone" data-spot data-reveal style="--d:40ms">
+            <div class="card__text">
+              <h3>Approve from your phone.</h3>
+              <p>Open the Hub through a private tunnel, or use the Claude app connector. Approvals are verified, single-use and expire in 10 minutes.</p>
+            </div>
+            <div class="phone">
+              <div class="phone__notif">
+                <span class="phone__app"><img src="/icon.svg" alt="" width="18" height="18" />SkyForge · production</span>
+                <b>Delete 14 incident records?</b>
+                <small>Backed up to XML first · bound to these 14 records</small>
+                <div class="phone__btns"><span>Reject</span><span class="go">Approve</span></div>
+              </div>
+              <div class="phone__list">
+                <p><b>VIP caller priority</b><span>Business rule · tested · 08:12</span></p>
+                <p><b>VPN access item</b><span>Catalog + approval flow · 08:40</span></p>
+              </div>
+            </div>
+          </article>
+
+          <article class="card card--builds" data-spot data-reveal style="--d:80ms">
+            <div class="card__text">
+              <h3>Everything you build on the platform.</h3>
+            </div>
+            <ul class="builds">
+              <li>Business Rules, Client Scripts, Script Includes</li>
+              <li>Flow Designer flows, subflows and playbooks</li>
+              <li>Catalog items, variables, approvals, UI policies</li>
+              <li>Now Experience workspaces in one session</li>
+              <li>Decision Builder tables, even from if/else code</li>
+              <li>Now Assist AI agents and agentic workflows</li>
+              <li>ATF tests and suites</li>
+              <li>Platform Analytics dashboards and reports</li>
+              <li>CMDB, ACLs, notifications, Virtual Agent</li>
+            </ul>
+          </article>
         </div>
-      </div>
-    </section>
 
-    <!-- SECURITY -->
-    <section class="security" id="security" aria-labelledby="sec-title">
-      <div class="wrap">
-        <header class="sec-head">
-          <h2 id="sec-title">Your credentials never leave your machine.</h2>
-          <p>SkyForge is local-first. There is no SkyForge cloud holding your instance passwords, tokens or data.</p>
-        </header>
-
-        <div class="topo">
-          <svg class="topo__map" viewBox="0 0 1000 440" role="img" aria-labelledby="topo-t">
-            <title id="topo-t">SkyForge runs on your computer. The Hub and MCP server listen on loopback only. It connects out to your ServiceNow instance with OAuth or SSO, and to the model provider you choose with your own key.</title>
-            <defs>
-              <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#15181B"/></marker>
-            </defs>
-            <rect x="20" y="30" width="520" height="380" rx="10" class="topo__machine" />
-            <text x="44" y="66" class="topo__h">Your computer</text>
-            <text x="44" y="88" class="topo__s">Loopback only · other browser origins refused</text>
-            <g class="topo__node"><rect x="44" y="116" width="220" height="76" rx="6"/><text x="62" y="148" class="topo__n">SkyForge Hub</text><text x="62" y="172" class="topo__m">127.0.0.1:4096</text></g>
-            <g class="topo__node"><rect x="296" y="116" width="220" height="76" rx="6"/><text x="314" y="148" class="topo__n">MCP server</text><text x="314" y="172" class="topo__m">127.0.0.1:3006</text></g>
-            <g class="topo__node topo__node--soft"><rect x="296" y="226" width="220" height="78" rx="6"/><text x="314" y="258" class="topo__n2">MCP clients</text><text x="314" y="284" class="topo__m">Claude · ChatGPT · Cursor</text></g>
-            <path d="M406 226 V196" class="topo__link" marker-end="url(#ah)"/>
-            <g class="topo__node topo__node--soft"><rect x="44" y="226" width="220" height="78" rx="6"/><text x="62" y="258" class="topo__n2">SkyForge app</text><text x="62" y="284" class="topo__m">Desktop · web · terminal</text></g>
-            <path d="M154 226 V196" class="topo__link" marker-end="url(#ah)"/>
-            <g class="topo__node topo__node--soft"><rect x="44" y="330" width="472" height="56" rx="6"/><text x="62" y="364" class="topo__n2">Stored locally: tokens · rules · approvals · XML backups · audit log</text></g>
-            <g class="topo__node topo__node--ext"><rect x="680" y="60" width="300" height="120" rx="8"/><text x="700" y="98" class="topo__n">Your ServiceNow instance</text><text x="700" y="124" class="topo__m">OAuth 2.0 + PKCE, or SSO</text><text x="700" y="148" class="topo__m">Your roles and ACLs decide</text></g>
-            <g class="topo__node topo__node--ext"><rect x="680" y="256" width="300" height="120" rx="8"/><text x="700" y="294" class="topo__n">Your model provider</text><text x="700" y="320" class="topo__m">Your key, or your company gateway</text><text x="700" y="344" class="topo__m">Anthropic · OpenAI · Google</text></g>
-            <path d="M540 154 H676" class="topo__link" marker-end="url(#ah)"/>
-            <path d="M540 316 H676" class="topo__link" marker-end="url(#ah)"/>
-            <rect x="566" y="128" width="88" height="22" rx="3" class="topo__gate"/><text x="610" y="144" class="topo__gt" text-anchor="middle">rules first</text>
-          </svg>
-        </div>
-
-        <div class="auth">
-          <div><h3>OAuth 2.0 with PKCE</h3><p>The recommended way into production. Tokens refresh automatically and are stored locally. Your password is never exposed.</p></div>
-          <div><h3>SSO instances</h3><p>SAML, Okta and Azure AD instances connect through a browser session, with no local password needed.</p></div>
-          <div><h3>Least privilege</h3><p>Your ServiceNow roles and ACLs stay the boundary. Point SkyForge at a dedicated service account with only the roles it needs.</p></div>
-          <div><h3>One instance per connection</h3><p>Every MCP entry is pinned to one instance. SkyForge never picks an instance on its own.</p></div>
-        </div>
-
-        <div class="faq">
-          <h3 class="faq__title">Questions your security team will ask</h3>
-          <details><summary>Where does SkyForge run, and what does it expose?</summary><p>On the developer’s own machine, installed with npm or the desktop app. The Hub (port 4096) and the MCP server (port 3006) listen on loopback only, and browser requests from any other origin are refused.</p></details>
-          <details><summary>Which AI model sees our instance data?</summary><p>Only the one you choose, with your own key: Anthropic, OpenAI, Google, GitHub Copilot, OpenRouter, or your company’s model gateway. SkyForge does not route your data through a service of its own.</p></details>
-          <details><summary>Can an agent delete production data?</summary><p>Turn on the system rules and every deletion and every bulk update over 10 records asks first and is backed up to XML before it runs. On production, only verified approvals count, each one bound to the exact tool, arguments and records, usable once, and expiring after 10 minutes.</p></details>
-          <details><summary>What can it change on the instance?</summary><p>Only what the connected account’s roles and ACLs allow. Custom rules can narrow that further, by action, table, tool, instance, agent or model, for example denying server scripts on production entirely.</p></details>
-          <details><summary>Is there an audit trail?</summary><p>Yes. Every decision, rule change and use of the kill switch is written to a JSON-lines audit log, with the source of each request, whether the SkyForge Hub or an MCP client.</p></details>
-          <details><summary>How do we stop everything at once?</summary><p>The kill switch pauses all ServiceNow writes, on every instance, for every agent and MCP client, while reads keep working.</p></details>
-          <details><summary>How does remote and phone access stay private?</summary><p>Through a secure tunnel you control (Cloudflare Tunnel, Tailscale Funnel or ngrok), with access-token sign-in for the Hub and OAuth 2.1 with match codes for MCP clients such as claude.ai.</p></details>
-        </div>
-      </div>
-    </section>
-
-    <!-- CLAUDE / MCP -->
-    <section class="claude" id="claude" aria-labelledby="claude-title">
-      <div class="wrap claude__grid">
-        <header class="sec-head sec-head--light claude__head">
-          <h2 id="claude-title">Already inside Claude.</h2>
-          <p>SkyForge is an MCP server. Connect it to Claude Desktop, Claude Code or claude.ai and Claude builds on your instance with every SkyForge tool and skill, under the same rules, approvals and backups. It also works with ChatGPT, Cursor and VS Code.</p>
-          <ul class="claude__facts">
-            <li><b>3 calls, 393+ tools.</b> Claude sees tool_search, tool_execute and sn_load_skill. Everything else loads on demand, so the context stays clean.</li>
-            <li><b>73 skills ride along.</b> One export carries the update-set workflow, ES5 rules, review lenses and every domain playbook.</li>
-          </ul>
-        </header>
-
-        <div class="chat" aria-label="Example conversation in Claude using SkyForge">
-          <div class="chat__bar"><span>Claude</span><span class="chat__conn"><i></i>SkyForge connected</span></div>
-          <div class="chat__body">
-            <p class="chat__me">Create a VPN access catalog item with a manager approval. Put it in its own update set.</p>
-            <ol class="chat__tools">
-              <li><span>sn_load_skill</span>servicenow-dev</li>
-              <li><span>tool_search</span>“catalog”</li>
-              <li><span>tool_execute</span>sn_update_set_manage</li>
-              <li><span>tool_execute</span>sn_catalog_item_manage</li>
-              <li><span>tool_execute</span>sn_intermediate_flow</li>
-            </ol>
-            <p class="chat__ai">Done. <b>VPN Access</b> is live in the Service Catalog with three variables and a manager approval flow, all inside update set <code>Feature: VPN Access</code>. I submitted a test request and the approval reached the right manager.</p>
+        <div class="setup" data-reveal>
+          <div class="setup__text">
+            <h3>Connect in one command.</h3>
+            <p>Run SkyForge locally and point your MCP client at it. Full guides for every client are in the docs.</p>
+            <a class="link" href="https://skyforgeai.gitbook.io/docs/extend/claude-desktop" target="_blank" rel="noopener">Setup guide <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>
           </div>
-        </div>
-
-        <div class="setup">
-          <div class="tabs" role="tablist" aria-label="Connect SkyForge">
-            <button role="tab" aria-selected="true" aria-controls="t-code" id="tb-code" data-tab>Claude Code</button>
-            <button role="tab" aria-selected="false" aria-controls="t-desk" id="tb-desk" data-tab tabindex="-1">Claude Desktop</button>
-            <button role="tab" aria-selected="false" aria-controls="t-web" id="tb-web" data-tab tabindex="-1">claude.ai</button>
-          </div>
-<pre class="tabpanel" role="tabpanel" id="t-code" aria-labelledby="tb-code"><code><span class="c"># SkyForge running locally, MCP on :3006</span>
+          <div class="term">
+            <div class="seg" role="tablist" aria-label="MCP client">
+              <span class="seg__ind" aria-hidden="true"></span>
+              <button role="tab" aria-selected="true" aria-controls="t1" id="b1" data-tab>Claude Code</button>
+              <button role="tab" aria-selected="false" aria-controls="t2" id="b2" data-tab tabindex="-1">Claude Desktop</button>
+              <button role="tab" aria-selected="false" aria-controls="t3" id="b3" data-tab tabindex="-1">claude.ai</button>
+            </div>
+<pre role="tabpanel" id="t1" aria-labelledby="b1"><code><span class="tc"># SkyForge running locally, MCP on :3006</span>
 claude mcp add --transport http skyforge \
   http://localhost:3006/mcp \
-  --header <span class="s">"X-SN-Instance: dev"</span></code></pre>
-<pre class="tabpanel" role="tabpanel" id="t-desk" aria-labelledby="tb-desk" hidden><code><span class="c"># skyforge export-skills, upload skyforge.zip, then:</span>
-{ <span class="s">"mcpServers"</span>: { <span class="s">"skyforge"</span>: {
-  <span class="s">"command"</span>: <span class="s">"mcp-remote"</span>,
-  <span class="s">"args"</span>: [<span class="s">"http://localhost:3006/mcp"</span>,
-           <span class="s">"--header"</span>, <span class="s">"X-SN-Instance: dev"</span>] } } }</code></pre>
-<pre class="tabpanel" role="tabpanel" id="t-web" aria-labelledby="tb-web" hidden><code><span class="c"># Publish the MCP address over a secure tunnel</span>
-<span class="c"># (Cloudflare Tunnel, Tailscale Funnel or ngrok)</span>
+  --header <span class="ts">"X-SN-Instance: dev"</span></code></pre>
+<pre role="tabpanel" id="t2" aria-labelledby="b2" hidden><code><span class="tc"># skyforge export-skills, upload skyforge.zip, then:</span>
+{ <span class="ts">"mcpServers"</span>: { <span class="ts">"skyforge"</span>: {
+    <span class="ts">"command"</span>: <span class="ts">"mcp-remote"</span>,
+    <span class="ts">"args"</span>: [<span class="ts">"http://localhost:3006/mcp"</span>,
+             <span class="ts">"--header"</span>, <span class="ts">"X-SN-Instance: dev"</span>] } } }</code></pre>
+<pre role="tabpanel" id="t3" aria-labelledby="b3" hidden><code><span class="tc"># Publish the MCP address over a secure tunnel</span>
+<span class="tc"># (Cloudflare Tunnel, Tailscale Funnel or ngrok)</span>
 Settings → Connectors → Add custom connector
 URL   https://mcp.your-domain.dev/mcp
 Auth  OAuth 2.1 · match code approved in the Hub</code></pre>
-          <a class="textlink" href="https://skyforgeai.gitbook.io/docs/extend/claude-desktop" target="_blank" rel="noopener">Full setup guide</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- PHONE -->
-    <section class="phone" aria-labelledby="phone-title">
-      <div class="wrap phone__grid">
-        <div class="phone__copy">
-          <h2 id="phone-title">Clear a change from anywhere.</h2>
-          <p>Open the SkyForge Hub on your phone through a private tunnel, or add SkyForge as a connector in the Claude app. Ask for a change on the train, approve a production backup from the coffee line, and check what shipped before you sit down.</p>
-          <ul class="ticks">
-            <li>Private tunnel with Cloudflare, Tailscale or ngrok</li>
-            <li>Access-token sign-in for the Hub, OAuth 2.1 with match codes for MCP clients</li>
-            <li>Approvals are verified, single-use and expire in 10 minutes</li>
-          </ul>
-        </div>
-        <div class="handset" aria-label="SkyForge on a phone, with an approval waiting">
-          <div class="handset__screen">
-            <div class="hs__status"><span>9:41</span><span class="hs__inst">production</span></div>
-            <p class="hs__me">Clean up the 14 test incidents from yesterday’s VIP rule run.</p>
-            <div class="hs__app">
-              <span class="sign sign--mand sign--sm">Approval needed</span>
-              <b>Delete 14 incident records</b>
-              <span>Backed up to XML first · bound to these 14 records</span>
-              <span class="hs__left"><span data-timer3>9:59</span> left</span>
-              <div class="hs__btns"><span>Reject</span><span class="go">Approve</span></div>
-            </div>
-            <div class="hs__shipped">
-              <small>Shipped today</small>
-              <p><b>VIP caller priority</b><span>Business rule · tested · 08:12</span></p>
-              <p><b>VPN access item</b><span>Catalog + approval flow · 08:40</span></p>
-              <p><b>Facilities workspace</b><span>Building pages · 4 of 6</span></p>
-            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CREW / PERSONAS -->
-    <section class="crew" aria-labelledby="crew-title">
+    <!-- ===== GOVERNANCE ===== -->
+    <section class="governance" id="governance" aria-labelledby="gov-h">
+      <div class="gov-glow" aria-hidden="true"></div>
       <div class="wrap">
-        <header class="sec-head">
-          <h2 id="crew-title">One agent for every seat on the platform team.</h2>
+        <header class="head head--center" data-reveal>
+          <h2 id="gov-h">Agents move fast.<br /><span>They never move alone.</span></h2>
+          <p>Governance is enforced before a request reaches your instance, for the SkyForge app and every MCP client. Skip-permissions mode doesn’t bypass it.</p>
         </header>
-        <div class="crew__ui">
-          <div class="crew__tabs" role="tablist" aria-label="Roles">
-            <button role="tab" aria-selected="true" data-crew="0">Platform owners</button>
-            <button role="tab" aria-selected="false" data-crew="1" tabindex="-1">Developers</button>
-            <button role="tab" aria-selected="false" data-crew="2" tabindex="-1">Admins</button>
-            <button role="tab" aria-selected="false" data-crew="3" tabindex="-1">Architects</button>
-            <button role="tab" aria-selected="false" data-crew="4" tabindex="-1">Partners</button>
-            <button role="tab" aria-selected="false" data-crew="5" tabindex="-1">Process owners</button>
-          </div>
-          <div class="crew__panel" role="tabpanel" aria-live="polite" data-crew-panel>
-            <p class="crew__line" data-crew-line></p>
-            <div class="crew__ask"><span class="crew__asklabel">They ask</span><p data-crew-ask></p></div>
-            <p class="crew__gets" data-crew-gets></p>
-          </div>
-        </div>
 
-        <div class="reach">
-          <h3>393+ tools and 73 skills across the platform</h3>
-          <ul class="reach__list">
-            <li><b>Server logic</b>Business Rules, Client Scripts, Script Includes</li>
-            <li><b>Flow Designer</b>Flows, subflows, Process Automation playbooks</li>
-            <li><b>Service Catalog</b>Items, variables, approvals, UI policies</li>
-            <li><b>Service Portal</b>Widgets and complete portals from design images</li>
-            <li><b>Workspaces</b>Complete Now Experience workspaces in one session</li>
-            <li><b>Testing</b>ATF tests and suites</li>
-            <li><b>Decision Builder</b>Tables, including converting if/else code into them</li>
-            <li><b>Now Assist</b>AI agents, agentic workflows and skills</li>
-            <li><b>Analytics</b>Platform Analytics dashboards and scheduled reports</li>
-            <li><b>Platform</b>CMDB, ACLs, notifications, Virtual Agent</li>
-            <li><b>Blast radius</b>Impact analysis before a change</li>
-            <li><b>Any model</b>Anthropic, OpenAI, Google, Copilot, OpenRouter, your gateway</li>
-          </ul>
+        <div class="govgrid">
+          <div class="gcard gcard--rules" data-reveal data-spot>
+            <div class="gcard__h"><h3>Rules</h3><span>Strictest wins</span></div>
+            <ul class="rules">
+              <li><div><b>Every deletion</b><small>System · all instances</small></div><em class="pill pill--amber">Ask + backup</em></li>
+              <li><div><b>Bulk updates over 10 records</b><small>System · all instances</small></div><em class="pill pill--amber">Ask + backup</em></li>
+              <li><div><b>Any of the above on production</b><small>System · production</small></div><em class="pill pill--amber">Verified only</em></li>
+              <li><div><b>Server scripts</b><small>Custom · production</small></div><em class="pill pill--red">Deny</em></li>
+              <li><div><b>Writes to sys_user, 5+ records</b><small>Custom · all instances</small></div><em class="pill pill--amber">Ask + backup</em></li>
+              <li><div><b>Reads</b><small>Custom · all instances</small></div><em class="pill pill--green">Allow</em></li>
+            </ul>
+            <p class="gcard__foot">Target an action, table, tool, instance, agent or model. Try any rule in monitor mode or the dry-run panel first. System rules can be made stricter, never loosened.</p>
+          </div>
+
+          <div class="gcard gcard--approve" data-reveal data-spot style="--d:60ms">
+            <div class="gcard__h"><h3>Approvals</h3><span>Single-use</span></div>
+            <div class="approval" data-approval>
+              <div class="ring" aria-hidden="true">
+                <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" class="ring__bg"/><circle cx="32" cy="32" r="28" class="ring__fg" data-ring/></svg>
+                <span data-countdown>9:59</span>
+              </div>
+              <div class="approval__body">
+                <b>Delete 14 incident records</b>
+                <small>Production · requested by an MCP client</small>
+                <ul>
+                  <li>XML backup taken first</li>
+                  <li>Bound to this tool, these arguments, these 14 records</li>
+                  <li>Expires in 10 minutes, usable once</li>
+                </ul>
+                <div class="approval__btns" data-approval-btns>
+                  <button type="button" class="btn btn--sm btn--ghost" data-reject>Reject</button>
+                  <button type="button" class="btn btn--sm btn--light" data-approve>Approve</button>
+                </div>
+                <p class="approval__result" data-approval-result hidden></p>
+              </div>
+            </div>
+            <p class="gcard__foot">Approvals clicked in the Hub are <b>verified</b>. One that passes through an MCP client’s model is marked <b>relayed</b>, and production accepts only verified approvals.</p>
+          </div>
+
+          <div class="gcard gcard--kill" data-reveal data-spot style="--d:100ms">
+            <div class="gcard__h"><h3>Kill switch</h3><span>Every instance</span></div>
+            <button class="kill" type="button" role="switch" aria-checked="false" data-kill-toggle>
+              <span class="kill__track"><span class="kill__thumb"></span></span>
+              <span class="kill__text"><b>Pause all ServiceNow writes</b><small data-kill-state>Try it. This page will stop too.</small></span>
+            </button>
+            <p class="gcard__foot">One switch stops every write to every instance, for every agent and client. Reads keep working.</p>
+          </div>
+
+          <div class="gcard gcard--audit" data-reveal style="--d:80ms">
+            <div class="gcard__h"><h3>Audit log</h3><span class="live" data-live><i></i>Live</span></div>
+            <ol class="audit" data-audit aria-label="Audit log sample"></ol>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- INSTALL -->
-    <section class="install-sec" id="install" aria-labelledby="install-title">
+    <!-- ===== SECURITY ===== -->
+    <section class="security" id="security" aria-labelledby="sec-h">
       <div class="wrap">
-        <h2 id="install-title">Cleared for takeoff.</h2>
-        <p class="install-sec__lede">Install SkyForge, connect a development instance, and ask for your first change. It works with the model you already use.</p>
-        <div class="install install--big" data-copy-wrap>
-          <span class="install__tag">npm</span>
-          <code class="install__cmd">npm i -g @skyforgeai/skyforge</code>
-          <button class="install__copy" type="button" data-copy="npm i -g @skyforgeai/skyforge"><span data-state>Copy</span></button>
+        <header class="head" data-reveal>
+          <h2 id="sec-h">Your credentials never leave your machine.</h2>
+          <p>SkyForge is local-first. There is no SkyForge cloud holding your instance passwords, tokens or data.</p>
+        </header>
+
+        <div class="arch" data-reveal>
+          <div class="arch__machine">
+            <span class="arch__label">Your computer · loopback only</span>
+            <div class="arch__row">
+              <div class="arch__node"><b>SkyForge Hub</b><code>127.0.0.1:4096</code></div>
+              <div class="arch__node"><b>MCP server</b><code>127.0.0.1:3006</code></div>
+            </div>
+            <div class="arch__store">Tokens · rules · approvals · XML backups · audit log, stored locally</div>
+          </div>
+          <svg class="arch__lines" viewBox="0 0 200 300" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 150 C 100 150, 100 70, 200 70" class="arch__path"/>
+            <path d="M0 150 C 100 150, 100 230, 200 230" class="arch__path"/>
+            <path d="M0 150 C 100 150, 100 70, 200 70" class="arch__flow"/>
+            <path d="M0 150 C 100 150, 100 230, 200 230" class="arch__flow" style="animation-delay:-1.2s"/>
+          </svg>
+          <div class="arch__ext">
+            <div class="arch__node arch__node--ext"><b>Your ServiceNow instance</b><span>OAuth 2.0 + PKCE, or SSO. Your roles and ACLs decide.</span></div>
+            <div class="arch__node arch__node--ext"><b>Your model provider</b><span>Your key, or your company’s gateway.</span></div>
+          </div>
         </div>
-        <p class="install-sec__or">Or download the desktop app (beta)</p>
-        <div class="dl">
+
+        <div class="auth">
+          <div data-reveal><h3>OAuth 2.0 with PKCE</h3><p>The recommended way into production. Tokens refresh automatically and stay on your machine.</p></div>
+          <div data-reveal style="--d:50ms"><h3>SSO instances</h3><p>SAML, Okta and Azure AD instances connect through a browser session, with no local password.</p></div>
+          <div data-reveal style="--d:90ms"><h3>Least privilege</h3><p>Your roles and ACLs stay the boundary. Use a dedicated service account with only the roles it needs.</p></div>
+          <div data-reveal style="--d:120ms"><h3>One instance per connection</h3><p>Every MCP entry is pinned to one instance. SkyForge never picks an instance on its own.</p></div>
+        </div>
+
+        <div class="faq" data-reveal>
+          <h3>Questions your security team will ask</h3>
+          <div class="faq__list">
+            <details><summary>Where does SkyForge run, and what does it expose?</summary><div class="faq__a"><p>On the developer’s own machine, installed with npm or the desktop app. The Hub (port 4096) and the MCP server (port 3006) listen on loopback only, and browser requests from other origins are refused.</p></div></details>
+            <details><summary>Which AI model sees our instance data?</summary><div class="faq__a"><p>Only the one you choose, with your own key: Anthropic, OpenAI, Google, GitHub Copilot, OpenRouter, or your company’s model gateway.</p></div></details>
+            <details><summary>Can an agent delete production data?</summary><div class="faq__a"><p>Turn on the system rules and every deletion, and every bulk update over 10 records, asks first and is backed up to XML before it runs. On production only verified approvals count, each bound to the exact tool, arguments and records, usable once and expiring after 10 minutes.</p></div></details>
+            <details><summary>What can it change on the instance?</summary><div class="faq__a"><p>Only what the connected account’s roles and ACLs allow. Custom rules narrow it further, by action, table, tool, instance, agent or model.</p></div></details>
+            <details><summary>Is there an audit trail?</summary><div class="faq__a"><p>Every decision, rule change and use of the kill switch is written to a JSON-lines audit log, with the source of each request: the Hub or an MCP client.</p></div></details>
+            <details><summary>How does remote and phone access stay private?</summary><div class="faq__a"><p>Through a tunnel you control (Cloudflare Tunnel, Tailscale Funnel or ngrok), with access-token sign-in for the Hub and OAuth 2.1 with match codes for MCP clients such as claude.ai.</p></div></details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ROLES ===== -->
+    <section class="roles" aria-labelledby="roles-h">
+      <div class="wrap">
+        <header class="head head--center" data-reveal>
+          <h2 id="roles-h">One agent for every seat on the platform team.</h2>
+        </header>
+        <div class="roles__ui" data-reveal>
+          <div class="seg seg--roles" role="tablist" aria-label="Roles">
+            <span class="seg__ind" aria-hidden="true"></span>
+            <button role="tab" aria-selected="true" data-role="0">Platform owners</button>
+            <button role="tab" aria-selected="false" data-role="1" tabindex="-1">Developers</button>
+            <button role="tab" aria-selected="false" data-role="2" tabindex="-1">Admins</button>
+            <button role="tab" aria-selected="false" data-role="3" tabindex="-1">Architects</button>
+            <button role="tab" aria-selected="false" data-role="4" tabindex="-1">Partners</button>
+            <button role="tab" aria-selected="false" data-role="5" tabindex="-1">Process owners</button>
+          </div>
+          <div class="role" role="tabpanel" data-role-panel>
+            <p class="role__line" data-role-line></p>
+            <div class="role__ask"><span>They ask</span><p data-role-ask></p></div>
+            <p class="role__gets" data-role-gets></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== GET ===== -->
+    <section class="get" id="get" aria-labelledby="get-h">
+      <div class="get__glow" aria-hidden="true"></div>
+      <div class="wrap get__inner">
+        <img class="get__icon" src="/icon.svg" alt="" width="64" height="64" data-reveal />
+        <h2 id="get-h" data-reveal style="--d:60ms">Ship your next ServiceNow change today.</h2>
+        <p data-reveal style="--d:110ms">Install SkyForge, connect a development instance, and ask for your first change.</p>
+        <div class="cmd cmd--big" data-copy-wrap data-reveal style="--d:150ms">
+          <span class="cmd__prompt">$</span>
+          <code>npm i -g @skyforgeai/skyforge</code>
+          <button type="button" class="cmd__copy" data-copy="npm i -g @skyforgeai/skyforge" aria-label="Copy install command">
+            <svg class="i-copy" viewBox="0 0 20 20" aria-hidden="true"><rect x="6.5" y="6.5" width="10" height="10" rx="2"/><path d="M13.5 6.5V5a1.5 1.5 0 0 0-1.5-1.5H5A1.5 1.5 0 0 0 3.5 5v7A1.5 1.5 0 0 0 5 13.5h1.5"/></svg>
+            <svg class="i-check" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>
+          </button>
+        </div>
+        <p class="get__or" data-reveal>Or download the desktop app (beta)</p>
+        <div class="dl" data-reveal>
           <a href="https://github.com/tryskyforge/skyforgeissues/releases/latest/download/SkyForge-mac-arm64.dmg" data-os="mac"><b>macOS</b><span>Apple silicon</span></a>
           <a href="https://github.com/tryskyforge/skyforgeissues/releases/latest/download/SkyForge-mac-x64.dmg" data-os="mac-intel"><b>macOS</b><span>Intel</span></a>
           <a href="https://github.com/tryskyforge/skyforgeissues/releases/latest/download/SkyForge-win-x64.exe" data-os="win"><b>Windows</b><span>x64</span></a>
@@ -488,24 +548,21 @@ Auth  OAuth 2.1 · match code approved in the Hub</code></pre>
           <a href="https://github.com/tryskyforge/skyforgeissues/releases/latest/download/SkyForge-linux-x86_64.AppImage" data-os="linux"><b>Linux</b><span>x64 AppImage</span></a>
           <a href="https://github.com/tryskyforge/skyforgeissues/releases/latest/download/SkyForge-linux-arm64.AppImage" data-os="linux-arm"><b>Linux</b><span>ARM AppImage</span></a>
         </div>
-        <div class="install-sec__more">
-          <p>No instance yet? Start on a free <a href="https://developer.servicenow.com" target="_blank" rel="noopener">ServiceNow Personal Developer Instance</a>.</p>
-          <p>Evaluating for a team? Write to <a href="mailto:tryskyforge@gmail.com">tryskyforge@gmail.com</a>.</p>
-        </div>
+        <p class="get__more">No instance yet? Start on a free <a href="https://developer.servicenow.com" target="_blank" rel="noopener">Personal Developer Instance</a>. Evaluating for a team? Write to <a href="mailto:tryskyforge@gmail.com">tryskyforge@gmail.com</a>.</p>
       </div>
     </section>
   </main>
 
   <footer class="foot">
     <div class="wrap foot__row">
-      <span class="sign sign--loc"><img src="/icon.svg" alt="" width="18" height="18" />SkyForge</span>
+      <a class="brand" href="#top"><img src="/icon.svg" alt="" width="20" height="20" /><span>SkyForge</span></a>
       <nav aria-label="Footer">
         <a href="https://skyforgeai.gitbook.io/docs" target="_blank" rel="noopener">Docs</a>
         <a href="https://github.com/tryskyforge/skyforgeissues" target="_blank" rel="noopener">Issues and releases</a>
         <a href="https://www.npmjs.com/package/@skyforgeai/skyforge" target="_blank" rel="noopener">npm</a>
         <a href="mailto:tryskyforge@gmail.com">tryskyforge@gmail.com</a>
       </nav>
-      <p class="foot__fine">SkyForge is an independent product and is not affiliated with ServiceNow. ServiceNow is a trademark of ServiceNow, Inc.</p>
+      <p class="foot__fine">SkyForge is an independent product, not affiliated with ServiceNow. ServiceNow is a trademark of ServiceNow, Inc.</p>
     </div>
   </footer>
 

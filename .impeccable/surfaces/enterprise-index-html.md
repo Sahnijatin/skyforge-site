@@ -19,3 +19,6 @@ FIRST VIEWPORT: Location-sign nav strip on top. Large two-line headline at left 
 FORM: grounded candidate 5 of 7 (ATC flight progress strip board), seed:a94f3330f80c5945.
 FINISH: "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"
 Signature interaction: the GROUND STOP switch in the governance section freezes every strip on the page.
+
+## Revision (2026-12-16): airfield direction replaced
+The owner rejected the air-traffic-control world as dated. New direction, per the owner's brief: modern premium dark dev-tool site (Linear/Vercel/Raycast tier). Near-black canvas, violet/cyan light, Geist + Geist Mono, a live 3D product window running an agent session, sticky scroll story, spotlight bento, interactive governance (approval countdown, kill switch that pauses the page, live audit log). Overused-font and grid-background detector findings are accepted because the brief names this aesthetic.
