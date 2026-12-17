@@ -263,17 +263,17 @@
         </div>
         <div class="connect">
           <div class="tabs" role="tablist" aria-label="Connect SkyForge">
-            <button role="tab" aria-selected="true" data-tab="code">Claude Code</button>
-            <button role="tab" aria-selected="false" data-tab="desktop">Claude Desktop</button>
-            <button role="tab" aria-selected="false" data-tab="web">claude.ai</button>
+            <button role="tab" aria-selected="true" data-tab="code" id="tab-code" aria-controls="panel-code">Claude Code</button>
+            <button role="tab" aria-selected="false" data-tab="desktop" id="tab-desktop" aria-controls="panel-desktop">Claude Desktop</button>
+            <button role="tab" aria-selected="false" data-tab="web" id="tab-web" aria-controls="panel-web">claude.ai</button>
           </div>
-          <div class="tab-panel" data-panel-tab="code">
+          <div class="tab-panel" role="tabpanel" id="panel-code" aria-labelledby="tab-code" data-panel-tab="code">
 <pre class="code"><code><span class="c"># SkyForge running locally, MCP on :3006</span>
 claude mcp add --transport http skyforge \
   http://localhost:3006/mcp \
   --header <span class="s">"X-SN-Instance: dev"</span></code></pre>
           </div>
-          <div class="tab-panel" data-panel-tab="desktop" hidden>
+          <div class="tab-panel" role="tabpanel" id="panel-desktop" aria-labelledby="tab-desktop" data-panel-tab="desktop" hidden>
 <pre class="code"><code><span class="c"># skyforge export-skills → upload skyforge.zip</span>
 <span class="c"># then in claude_desktop_config.json</span>
 { <span class="s">"mcpServers"</span>: { <span class="s">"skyforge"</span>: {
@@ -281,7 +281,7 @@ claude mcp add --transport http skyforge \
   <span class="s">"args"</span>: [<span class="s">"http://localhost:3006/mcp"</span>,
     <span class="s">"--header"</span>, <span class="s">"X-SN-Instance: dev"</span>] } } }</code></pre>
           </div>
-          <div class="tab-panel" data-panel-tab="web" hidden>
+          <div class="tab-panel" role="tabpanel" id="panel-web" aria-labelledby="tab-web" data-panel-tab="web" hidden>
 <pre class="code"><code><span class="c"># Publish the MCP address over a secure tunnel</span>
 <span class="c"># Cloudflare Tunnel, Tailscale Funnel or ngrok</span>
 Settings → Connectors → Add custom connector
@@ -345,7 +345,7 @@ Auth OAuth 2.1 · match code approved in the Hub</code></pre>
         <button role="tab" aria-selected="false" data-p="owner">Platform owners</button>
         <button role="tab" aria-selected="false" data-p="ba">Process owners</button>
       </div>
-      <div class="persona" data-persona aria-live="polite"></div>
+      <div class="persona" id="persona-panel" role="tabpanel" data-persona aria-live="polite"></div>
     </section>
 
     <!-- GOVERNANCE -->

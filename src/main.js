@@ -37,17 +37,26 @@ $$("[data-copy]").forEach((btn) => {
 (() => {
   const ua = navigator.userAgent;
   const platform = navigator.userAgentData?.platform || navigator.platform || "";
+  const touchMac = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1; // iPad in desktop mode
   let os = null, label = "Download the desktop app";
-  if (/Mac/i.test(platform) || /Macintosh/.test(ua)) { os = "mac"; label = "Download for macOS"; }
+  if (/iPhone|iPad|Android/i.test(ua) || touchMac) os = null;
+  else if (/Mac/i.test(platform) || /Macintosh/.test(ua)) {
+    os = "mac"; label = "Download for macOS";
+    try { // Intel Macs report an Intel GPU; Apple silicon reports "Apple M..."
+      const gl = document.createElement("canvas").getContext("webgl");
+      const ext = gl && gl.getExtension("WEBGL_debug_renderer_info");
+      const r = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : "";
+      if (/Intel/i.test(r)) os = "mac-intel";
+    } catch {}
+  }
   else if (/Win/i.test(platform) || /Windows/.test(ua)) { os = /ARM|aarch64/i.test(ua) ? "win-arm" : "win"; label = "Download for Windows"; }
-  else if (/Linux/i.test(platform) && !/Android/i.test(ua)) { os = "linux"; label = "Download for Linux"; }
+  else if (/Linux/i.test(platform)) { os = /aarch64|arm/i.test(platform + ua) ? "linux-arm" : "linux"; label = "Download for Linux"; }
   const hero = $("[data-download]");
-  if (os) {
-    const link = $(`.dl-grid a[data-os="${os}"]`);
-    link?.classList.add("mine");
+  const link = os && $(`.dl-grid a[data-os="${os}"]`);
+  if (link && hero) {
+    link.classList.add("mine");
     hero.textContent = label;
     hero.href = link.href;
-    hero.insertAdjacentHTML("afterend", "");
   }
 })();
 
@@ -223,7 +232,7 @@ if (supportsDrawable && !reduce) {
       ctx.globalAlpha = Math.min(1, local * 2);
       ctx.beginPath(); ctx.rect(0, i * sh, w, sh + 1); ctx.clip();
       try { ctx.drawElementImage(sp, off, 0); } catch {}
-      if (e < 1) { ctx.fillStyle = `rgba(184,80,47,${0.35 * (1 - e)})`; ctx.fillRect(0, i * sh, w, sh + 1); }
+      if (e < 1) { ctx.fillStyle = `rgba(75,43,255,${0.35 * (1 - e)})`; ctx.fillRect(0, i * sh, w, sh + 1); }
       ctx.restore();
     }
     if (t >= 1) forge.classList.add("done");
@@ -286,10 +295,20 @@ once($("[data-chat]"), async () => {
 /* tabs */
 $$(".tabs").forEach((tabs) => {
   const btns = $$("button", tabs);
-  btns.forEach((b) => b.addEventListener("click", () => {
-    btns.forEach((x) => x.setAttribute("aria-selected", x === b));
+  const select = (b) => {
+    btns.forEach((x) => { x.setAttribute("aria-selected", x === b); x.tabIndex = x === b ? 0 : -1; });
     $$("[data-panel-tab]").forEach((p) => (p.hidden = p.dataset.panelTab !== b.dataset.tab));
-  }));
+  };
+  btns.forEach((b, i) => {
+    b.tabIndex = b.getAttribute("aria-selected") === "true" ? 0 : -1;
+    b.addEventListener("click", () => select(b));
+    b.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      const n = btns[(i + (e.key === "ArrowRight" ? 1 : btns.length - 1)) % btns.length];
+      n.focus(); select(n);
+    });
+  });
 });
 
 /* ---------- phone approval ---------- */
@@ -356,9 +375,11 @@ const renderPersona = (k) => {
   personaEl.innerHTML = `<div><h3>${d.h}</h3><p class="pp">${d.p}</p></div><div><div class="ask"><small>ask SkyForge</small>${d.ask}</div><ul>${d.li.map((x) => `<li>${x}</li>`).join("")}</ul></div>`;
 };
 $$("[data-personas] button").forEach((b, i, all) => {
-  b.addEventListener("click", () => { all.forEach((x) => x.setAttribute("aria-selected", x === b)); renderPersona(b.dataset.p); });
+  b.tabIndex = i === 0 ? 0 : -1;
+  b.addEventListener("click", () => { all.forEach((x) => { x.setAttribute("aria-selected", x === b); x.tabIndex = x === b ? 0 : -1; }); renderPersona(b.dataset.p); });
   b.addEventListener("keydown", (e) => {
     if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    e.preventDefault();
     const n = all[(i + (e.key === "ArrowRight" ? 1 : all.length - 1)) % all.length];
     n.focus(); n.click();
   });
